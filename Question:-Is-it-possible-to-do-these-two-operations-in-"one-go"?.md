@@ -31,9 +31,7 @@ filteredBySubelement, null, 2)
 I mean filtering elements by time and subelements by their value.  Without
 actually calling `L.remove` twice.
 
-**Answer:** 
-
-Yes it is.
+**Answer:** Yes it is.
 
 Note: This is not directly about the question, but just a note that `L.filter`
 is a little bit of a relic.  It does have some uses, but often you actually want
