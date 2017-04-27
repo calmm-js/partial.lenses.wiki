@@ -38,7 +38,7 @@ Note: This is not directly about the question, but just a note that `L.filter`
 is a little bit of a relic.  It does have some uses, but often you actually want
 to use `L.elems` with `L.when`.
 
-Here is traversal to do both at once:
+Here is traversal to do both at once ([playground](https://calmm-js.github.io/partial.lenses/playground.html#MYewdgzgLgBFCGAnA5gU1gXhgbwFCoBtUBbVMKCALhgG1c8oBLU6gRgBpcIBXAI0JJkK1GhwBM7AMzsALAF1cAX04NmqahK58BpclVripshcvq4mLGNK38iu4QfYTp8pbhO5cAGQB0iEiAAbqgAFDQA5DpCEOGcvjoQcT7AABYgIBChOjAYAHwwOj4WqDAAPDBiuAD8ML6MACZCjFAAnrgi4Ty2gnqxtT4J7P0A7ilkIYw5+ZPlkgCUcgucCCjoc0A)):
 
 ```js
 L.remove(['elements',
@@ -54,7 +54,7 @@ You essentially cannot make a traversal where the focuses would overlap.  This
 is why the above uses `L.choose` to decide what to do.  Transforms can operate
 on overlapping focuses, but I would recommend sticking with traversals.
 
-Here is a transform to do both:
+Here is a transform to do both ([playground](https://calmm-js.github.io/partial.lenses/playground.html#MYewdgzgLgBFCGAnA5gU1gXhgbwFCoBtUBbVMKCALhgG1c8oBLU6gRgBpcIBXAI0JJkK1GhwBM7AMzsALAF1cAX04NmqahK58BpclVripshcvq4mLGNK38iu4QfYTp8pbhO5cAGQB0iEiAAbqgAFDQA5DpCEOGcvhCoAI4hvgBmjARQqIghOjAYAHwwOj4WqDAAPDBiAJScNL46EOww4Ty2gnqxMGkZWTmM+UWDVZI1cuOcCCjoNUA)):
 
 ```js
 L.remove(['elements',
