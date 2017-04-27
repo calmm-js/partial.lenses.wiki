@@ -1,4 +1,5 @@
-Is it possible to do these two operations in "one go"?
+Is it possible to do these two operations in "one go"
+([playground](https://calmm-js.github.io/partial.lenses/playground.html#MYewdgzgLgBFCGAnA5gU1gXhgbwFCoBtUBbVMKCALhgG1c8oBLU6gRgBpcIBXAI0JJkK1GhwBM7AMzsALAF1cAX04NmqahK58BpclVripshcvq4mLGNK38iu4QfYTp8pbhO5coSLABmjAihURFQAEwAhAE8AFTUYDFwAGQA6EOIQADdUAAoaAHIdIQg89hgU-0Dg7J14gD4YHWSLVBgAHhgxAEo5TgQUdE6vcGgYCqCQiMiAZW07IXik1JJMnPzCvRKy5J0IUryeW0EN0vKA8ezGOphL9sluzjHgsKjY0kHcR4momcP7IA))?
 
 ```js
 const target = {
@@ -19,13 +20,13 @@ const target = {
 }
 
 const filteredByTime =
-  L.remove(['elements', L.filter(elem => elem.time < 2)],
-           target)
+      L.remove(['elements', L.filter(elem => elem.time < 2)],
+               target)
 const filteredBySubelement =
-  L.remove(['elements', L.elems, 'subelements', L.filter(i => i < 3) ],
-           filteredByTime)
+      L.remove(['elements', L.elems, 'subelements', L.filter(i => i < 3)],
+               filteredByTime)
 
-filteredBySubelement, null, 2)
+filteredBySubelement
 ```
 
 I mean filtering elements by time and subelements by their value.  Without
