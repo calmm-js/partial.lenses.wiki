@@ -1,6 +1,6 @@
 Below is a non-exhaustive list of functions in the style of [Ramda](http://ramdajs.com/) implemented using only Partial Lenses.
 
-**NOTE: The implementations are not necessarily perfect matches with similarly named Ramda functions.**
+**NOTE: The below implementations are not necessarily perfect matches with similarly named Ramda functions and the below implementations are not necessarily the best implementations of those functions.**
 
 The intention is to give the reader one way to gain some insight into expressiveness of the Partial Lenses library.
 
