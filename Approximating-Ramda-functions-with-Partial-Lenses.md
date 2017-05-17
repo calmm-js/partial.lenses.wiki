@@ -7,7 +7,7 @@ The intention is to give the reader one way to gain some insight into expressive
 ```js
 const all = (c, xs) => L.all(c, L.elems, xs)
 const any = (c, xs) => L.any(c, L.elems, xs)
-const append = (x, xs) => L.set(L.append, x, xs)
+const append = L.set(L.append)
 const assoc = L.set
 const assocPath = L.set
 const dissoc = L.remove
@@ -17,7 +17,7 @@ const dropLast = (n, xs) => L.remove([L.define([]), L.slice(-n, n ? undefined : 
 const filter = (xib, xs) => L.modify([L.define([]), L.elems], (x, i) => xib(x, i) ? x : undefined, xs)
 const find = (xib, xs) => L.selectAs((x, i) => xib(x, i) ? x : undefined, L.elems, xs)
 const findIndex = (xib, xs) => L.selectAs((x, i) => xib(x, i) ? i : undefined, L.elems, xs)
-const flatten = xs => L.collect(L.lazy(rec => {const es = [L.elems, rec]; return L.choose(x => Array.isArray(x) ? es : [])}), xs)
+const flatten = L.collect(L.lazy(rec => {const es = [L.elems, rec]; return L.choose(x => Array.isArray(x) ? es : [])}))
 const head = L.get(0)
 const indexOf = (x, xs) => findIndex(L.get(L.is(x)), xs)
 const init = L.remove([L.define([]), L.last])
@@ -55,7 +55,7 @@ const take = (n, xs) => L.modify([L.define([]), L.elems], (x, i) => i < n ? x : 
 const takeLast = (n, xs) => L.get(L.slice(-n, n ? undefined : -n), xs)
 const trim = L.remove([L.define(""), L.matches(/^\s+|\s+$/g)])
 const update = L.set
-const values = o => L.collect(L.values, o)
+const values = L.collect(L.values)
 ```
 
-Link to [playground](https://calmm-js.github.io/partial.lenses/playground.html#MYewdgzgLgBAhgGwTAvDAFMANDAHhASlQD4YAZAOkQUx0oFMF6BbCHfAgKFEljjACeqDNjyES5KoNqTGLNmK49o8AA6r6YACbD0uduJSlKEelHSU46zVvYGl4FXAgQQwYSbPdHfF24AKcFAAFh4UplDevDBaAJZ+7miUAE4sIABu9FEqcQmBIWGpzBlZyrBaySCqumD2EpTFcQBmAugA2pRa9E2xYPTtALoEdBRyrAM4ejixREYwsTAAPDBgMAD8MACu2t299DoAXHj22eWVqmTOsGjotYr1FEUl7Z27fYPDkhAIscD9ALR3VYbbZdHp9Q4wAAMBAmilOMB6CCg9GSulwsQARnU5g0QM1Wh0KGC9h8RmMIHCpvNZqQMZjqTN1ngYEdQW99icyojejobvSccZwnJgFAAIIQdCM2l4LHS5m4VlbHbgzmyJisLk+HnaACSO0V-Kxgq+IvFkvlc3p8o2CzZKr2tnV8i10SaCCCKNWaHwD1ASHooosFA9AC9WqlEqQAN7c+gQYREik4SMDADcMFSUE2yVWlGAwRAIFMegkYuSyTgAgo8XLldauCIG3jSraQwAvp8OAjgvQ4HzJABzMzoGEI3n0XAAeSa6JN4K0+q6uGDw-MlHiegIXcI47AsWukiemRexI5ZMkHugQz3pmSh-QsTs91xwvX4R+f0fWBmODauDhbtuV6O9xSQXQnxgAQFA4B4IlPEl3jbT4TE-fpIJmOFoNdFRehRZIIA0Aj6F0GDDCFf0mCDJMNQUS1SAWDY2hggZWwA8laMA3duQAKxAXpSJwFwZUoPjenQBQGFooTuO1K9D0oNdg3khxomYKx0ViAQTTxAlg2TWVtPhblmD7b0VgTOYIE2ZhbnEAB6CyQ00QcQgRMACiSCg1wRVQglCLyfO5PyQgAUQAR10VRnxAETvJHNposkTdGzhWLfP8qc0RuJ0ksbB4lMSkZ0kQTZ6Cy9AtFhdhVJUELggAZSCeIehbG5RDyuLCqS4BANq2BVF+ABrKKFFigqR0oVRzklCg5tUQgcHS4KEE2YARpuPLyMkRpYhafTpKHEdVB3fqYGm+gNG0OcXyFeDUN+fooRwGE-3Y4ztWm-E1oUigvq0H6DvkM6vuqQKvGC84IqimKuoSpKN0lVKlpB84st0XKUYm8wiskErVvK5JKuqmBls+84mqgFrYjajB9HOrHX26nBepq3yZtGxmKJAANqKmmb0Dmv7Frx0r4zSs7UgBv5SIxBQyLipoea0GgIDloSOJdD7oiltb6AAJViQdggffB4g127JCVhAKilGDphlM2kYt38YEk0ZDqA7VUh4wNTeNS3dL2wlXlVC8pPkKl6aZK05WjptlUQ-YlXpr2dbSTIIJwO5YNfY9+iJJPw4-R7v3mABqMASbTlRUlUD0ZZuVIcAAdyEuL4ML88ACJu5Qih1KgAt43QVISbbt2zu+R7SMg+hINzoUlIer8IDn12a9gQifnFB8c+2tooDgIb+n3z4KiqW57AGBFrOYMI76B1gzqP2JkC8-OEPPZCXpvbkj5PjUHSA98TBy-mHH+zpxiTHjhIBYyxgQsntEnJ0m8YAAPoJcFQNwz7Y2DNPL8gJs7MnZKqSEgJToIigMkWI98P4ZwLqHUkvd+6D2HpKeyAA9AAOhAcuAAfXh5cAAk9lBywjOpsVQWgggkS8hEBE+MyqWVJn6HmVF3xKPjCjIAA).
+Link to [playground](https://calmm-js.github.io/partial.lenses/playground.html#MYewdgzgLgBAhgGwTAvDAFMANDAHhASlQD4YAZAOkQUx0oFMF6BbCHfAgKFEljjACeqDNjyES5KoNqTGLNmK49o8AA6r6YACbDKEelHSU46zVqXgVcCBBDBdFfVG6W+NuwAU4UABYOnLrwwWgCW7vZolABOLCAAbvSBKqHhXr4OMczxicqwWlEgqsLoYOziKKSUWaEAZgLoANqUWvQ1IWD0jQC6BHQUcqxdOOi4OCFEFTAhMAA8MGAwAPwwAK7are30OgBceGUWQfmFZNawaCX7EtGxCY3NGx3dvZIQCCHAnQC0pfNLq+ttDo7GAABgIQ0USVgbQQUHoUWKuBCACNLpMqiBavUmhQWoDOg0en0BhAISMxhNSEjkeSpkRlrgYLs1njNlp9lCYICdOdqWjKo45MAoABBCDoWnjCTUyX0vBM-6soHEpisDm5LntLQASXWjN5KP5LyFovFsulKPNy2mzIBbJV8nVri5CG8cIWkQooCQ9GFRgoroAXvUYhFSABvDX0CDCHEknChroAbhgMSgKyiC0owB8IBA+hGEhFUSicAEFDCxdL9VwcujCsJBAAvgQDiofPQ4DzJABzAzoMGcrX0XAAeRqiKN3N1LVw-r7hkoYRGradQXaITOkky2TuuIeBKJkld0B6Q8g8K36BC7CNen7ejeH2vWHGOAauAhHHP+iioqQxQ3jAAgKBwVyCoYOJKoezyPu8nRAeMEIgWuKjtHCUQQBomH0MUoHlAK3pMH6caqgo5qTNMywNKBXQNp+DqDKhsAAFYgO0eE4DYlKSGx7ToAoDBkVxhCcieW6UAu-riW2sDMCYiIhAId4UNUIR1P68Z4EpzEwMwnYevMMaTBAKzMCU4gAPRGQGmg9r4nJgOknoLpyqjeH4LkGG5HkAKIAI7FKot4wCAPGSf2DTBZIy61hCYU+b4o4Iuc7IwNFtbgVJUV9HEiArPQyXoOYX6yelHkAMreGEbT1ucogZeFFDZdFwClW57wANZBQoYVZQ+FCqAUqjihQY0jc8CUaqoCArMA3XnBlBGSGpGlCY6vb9qozzftNMQaNok6KOBTj+q88EDjgYLvgxkJ7Zic0SYNBRaI9mlkWVQ2FA4rn3aoAVBSFfXos1kXRUu4pxTgU3Ol9qjJcUaXRcDAotbl+WFVExXgtDn3DVVUA1SEdUYKM6W4-1kGte1f3GRgI0UyDRG+pBlBw6N42EOjs3RvFZUxK9Hx4UiCj4U1NQgAgWg0BAItcYxYucgLc30AASiEPY+Fe+BhPLx0gxLUtYwJIVSpMOuQ3rb4wIJ-TCXdzoxCxLOKai+sCqt2L3PiTwK2SZNm1SloB3KLIHsCZO7Y7Ny4ecQE-GBIM7rcUEHr7LxPghYwANRgDjDtBPtrpC+cMQ4AA7lxTWnanPsAER17BqneDm0boDE+eVzbZXnSXGAQEB9BAYnqMDb3nQDzgQ87aJGpYW8opXgny0NFAcCdZ0y-PEcqgXIoXScqZzD+GZ73yGVa8hMgnrJwS3ubOnIJnhqa8b8UW-gZ7e7Qen61MaTFIJDTDmAsBkCow74jSlHIIr96AnBUOcD+IMpJwWfN8HAoDFThwVN8GeF8oghGPjfGO3804NybvJKArdxSWQAHoAB0IDZwAD6MOzgAEksj2cEZUViqC0N4WOxpnAajyjzOm2ZJbEUXBQMRBVCBAA).
