@@ -2,7 +2,7 @@ Below is a non-exhaustive list of functions in the style of [Ramda](http://ramda
 
 **NOTE: The below implementations are not necessarily perfect matches with similarly named Ramda functions and the below implementations are not necessarily the best implementations of those functions in terms of Partial Lenses.**
 
-The intention is to give the reader one way to gain some insight into expressiveness of the Partial Lenses library.
+The intention is to give the reader one way to gain some insight into the expressiveness of the Partial Lenses library.
 
 ```js
 const all = (c, xs) => L.all(c, L.elems, xs)
