@@ -85,7 +85,7 @@ possibly conditional) to elements within a data structure. The path specified by
 returning `L.identity` (it could also return `[]`), or it specifies a set of
 paths to things in `subelements`.
 
-Here is a third approach of using transform ops ([playground](https://calmm-js.github.io/partial.lenses/playground.html#MYewdgzgLgBFCGAnA5gU1gXhgbwFCoBtUBbVMKCALhgG1c8oBLU6gRgBpcIBXAI0JJkK1GhwBM7AMzsALAF1cAX04NmqahK58BpclVripshcvq4mLGNK38iu4QfYTp8pbhO5cAGQB0URPCQAGYgiMQAFDQA5DpCEFGcvjoQiT7AABYgIBCo4TowGAB8MDp+ajAAPDBiuAD8ML6IJCAAbqgA8gAOuCJRPLaCegkNPsnsIwDu6WThjAXFc1WSAJTjjc1tXXLLcpwIKOjLQA)):
+Here is a third approach using transform ops ([playground](https://calmm-js.github.io/partial.lenses/playground.html#MYewdgzgLgBFCGAnA5gU1gXhgbwFCoBtUBbVMKCALhgG1c8oBLU6gRgBpcIBXAI0JJkK1GhwBM7AMzsALAF1cAX04NmqahK58BpclVripshcvq4mLGNK38iu4QfYTp8pbhO5cAGQB0URPCQAGYgiMQAFDQA5DpCEFGcvjoQiT7AABYgIBCo4TowGAB8MDp+ajAAPDBiuAD8ML6IJCAAbqgA8gAOuCJRPLaCegkNPsnsIwDu6WThjAXFc1WSAJTjjc1tXXLLcpwIKOjLQA)):
 
 ```js
 L.transform(['elements',
