@@ -98,5 +98,14 @@ L.transform(['elements',
 
 Using transform ops might be a preferred approach when you don't need
 bidirectionality and need to perform different operations in different
-parts of a data structure.  Note that you can also use transform ops
-in transforms that use `L.seq`.
+parts of a data structure.
+
+You can also use transform ops in transforms that use `L.seq` ([playground](https://calmm-js.github.io/partial.lenses/playground.html#MYewdgzgLgBFCGAnA5gU1gXhgbwFCoBtUBbVMKCALhgG1c8oBLU6gRgBpcIBXAI0JJkK1GhwBM7AMzsALAF1cAX04NmqahK58BpclVripshcvq4mLGNK38iu4QfYTp8pbhO5cAGQB0URPCQAGYgiMQAFDQA5DpCEFGcvjoQiT4QqACOkb4A7gAWZOE6MBgAfDA6fmowADwwYgCU7DC+iCQgAG6oAPIADnKc0Ty2gnoJLT7JzbkFYOGMJeULdZJNE23EnT39DQPmSGhQDUA)):
+
+```js
+L.transform(['elements',
+             L.elems,
+             L.seq([L.when(elem => elem.time < 2), L.removeOp],
+                   ['subelements', L.elems, L.when(i => i < 3), L.removeOp])],
+            target)
+```
