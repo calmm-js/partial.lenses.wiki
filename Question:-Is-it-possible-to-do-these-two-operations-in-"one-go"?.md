@@ -109,3 +109,6 @@ L.transform(['elements',
                    ['subelements', L.elems, L.when(i => i < 3), L.removeOp])],
             target)
 ```
+
+Note that the above use of `L.seq` is arguably an improvement over the previous
+use of `L.seq` in the sense that the `elements` array is only traversed once.
