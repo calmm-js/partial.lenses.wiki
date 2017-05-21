@@ -51,8 +51,18 @@ L.remove(['elements',
 
 Note that traversals have this property that the focuses are non-overlapping.
 You essentially cannot make a traversal where the focuses would overlap.  This
-is why the above uses `L.choose` to decide what to do.  Transforms can operate
-on overlapping focuses, but I would recommend sticking with traversals.
+is why the above uses `L.choose` to decide what to do.
+
+We can also write the above traversal using `L.choice` in a more point-free
+style ([playground](https://calmm-js.github.io/partial.lenses/playground.html#MYewdgzgLgBFCGAnA5gU1gXhgbwFCoBtUBbVMKCALhgG1c8oBLU6gRgBpcIBXAI0JJkK1GhwBM7AMzsALAF1cAX04NmqahK58BpclVripshcvq4mLGNK38iu4QfYTp8pbhO5cAGQB0iEiAAbqgAFDQA5DpCEOGcvjoQcT7AABYgjMChvgDuKWQhOjAYAHwwOj4WqDAAPDBiAJScETy2gnqxMPF2iZ0+ufmMRaWDtZL1cuOcCCjo9UA)):
+
+```js
+L.remove(['elements',
+          L.elems,
+          L.choice(L.when(elem => elem.time < 2),
+                   ['subelements', L.elems, L.when(i => i < 3)])],
+         target)
+```
 
 Here is a transform to do both ([playground](https://calmm-js.github.io/partial.lenses/playground.html#MYewdgzgLgBFCGAnA5gU1gXhgbwFCoBtUBbVMKCALhgG1c8oBLU6gRgBpcIBXAI0JJkK1GhwBM7AMzsALAF1cAX04NmqahK58BpclVripshcvq4mLGNK38iu4QfYTp8pbhO5cAGQB0iEiAAbqgAFDQA5DpCEOGcvhCoAI4hvgBmjARQqIghOjAYAHwwOj4WqDAAPDBiAJScNL46EOww4Ty2gnqxMGkZWTmM+UWDVZI1cuOcCCjoNUA)):
 
@@ -64,10 +74,12 @@ L.remove(['elements',
 ```
 
 The transform version may appear simpler, because you can just sequence
-transforms one after another.  But you can only properly use transforms to
-modify things.  IOW, you lose the bidirectionality.  Can't fold over those in
-the same way as with traversals.  (Well, there are ways to do that, but not as
-nicely as with traversals.)
+transforms one after another.  However, generally speaking traversals are
+preferable to transforms, because you can only properly use transforms to
+modify things.  IOW, you lose the bidirectionality.  You can't fold over
+transforms in the same way as with traversals.  (Well, there are ways to
+do that, but not as nicely as with traversals.)  Traversals also have the
+nice property that they only go over the data structure once.
 
 Note that in the traversal version you could also replace the traversal
 `L.elems, L.when(i => i < 3)` with `L.filter(i => i < 3)` lens, but I recommend
