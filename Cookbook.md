@@ -1,7 +1,9 @@
 This page contains a collection of 'recipes', simple examples of partial.lenses-based solutions to common problems.
 
-### Isomorphic Conversion of an Array of Objects to a Single Object
-Convert a structure like this `[ { id: 'a', v: 1 }, { id: 'b', v: 2 } ]` to one like this `{ a: 1, b: 2 }` and back. See it in action on the [partial.lenses Playground](https://goo.gl/uZKhAk).
+### Isomorphic Conversion between an Array of Objects and a Single Object
+* Convert a structure like this `[ { id: 'a', v: 1 }, { id: 'b', v: 2 } ]`
+* To one like this `{ a: 1, b: 2 }` (and back).
+* See it in action on the [partial.lenses Playground](https://goo.gl/uZKhAk).
 
 ```javascript
 const data = [ { id: 'a', val: 1 }, { id: 'b', val: 2 } ]
