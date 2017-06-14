@@ -1,6 +1,6 @@
 This page contains a collection of 'recipes', simple examples of partial.lenses-based solutions to common problems.
 
-Recipes:
+### Recipes
 * [Isomorphic Conversion between an Array of Objects and a Single Object](#isomorphic-conversion-between-an-array-of-objects-and-a-single-object)
 
 ### Isomorphic Conversion between an Array of Objects and a Single Object
@@ -28,4 +28,4 @@ R.identity( { d1, d2 } )
   "d2": [ { "id": "a", "val": 2 }, { "id": "b" "val": 3 } ]
 }
 ```
-
+[^ Back to Top](#recipes)
