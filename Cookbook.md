@@ -14,13 +14,13 @@ and one like this:
 ```
 { a: 1, b: 2 }
 ```  
-See it in action on the [partial.lenses Playground](https://goo.gl/uZKhAk)
+See it in action on the [partial.lenses Playground](https://goo.gl/i4m42Y)
 
 ```javascript
 const data = [ { id: 'a', val: 1 }, { id: 'b', val: 2 } ]
 
 const arrayToObjectL = ( keyProp, valProp ) => xs =>
-  xs.reduce( ( acc, x ) => ( acc[ x[ keyProp ] ] = x[ valProp ], acc ), {} )
+  xs.reduce( ( acc, x ) => { acc[ x[ keyProp ] ] = x[ valProp ]; return acc }, {} )
 const objectToArrayL = ( keyProp, valProp ) => obj =>
   Object.keys( obj ).map( x => ( { [ keyProp ]: x, [ valProp ]: obj[ x ] } ) )
 const arrayToObjectIsoL = ( keyProp, valProp ) =>
