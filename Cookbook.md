@@ -1,5 +1,7 @@
 This page contains a collection of 'recipes', simple examples of partial.lenses-based solutions to common problems.
 
+In the examples on this page, `L` is [partial.lenses](https://github.com/calmm-js/partial.lenses) and `R` is [ramda](http://ramdajs.com/docs/).
+
 ### Recipes
 * [Isomorphic Conversion between an Array of Objects and a Single Object](#isomorphic-conversion-between-an-array-of-objects-and-a-single-object)
 
