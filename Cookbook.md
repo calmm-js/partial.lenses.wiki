@@ -1,5 +1,8 @@
 This page contains a collection of 'recipes', simple examples of partial.lenses-based solutions to common problems.
 
+Recipes:
+* [Isomorphic Conversion between an Array of Objects and a Single Object](#isomorphic-conversion-between-an-array-of-objects-and-a-single-object)
+
 ### Isomorphic Conversion between an Array of Objects and a Single Object
 [Isomorphism (L.iso)](https://github.com/calmm-js/partial.lenses#L-iso) that converts a structure like this: `[ { id: 'a', v: 1 }, { id: 'b', v: 2 } ]`  
 to one like this: `{ a: 1, b: 2 }` (and back)  
