@@ -4,7 +4,7 @@ For example, if you have an object `{x: 2, y: -1, z: 3}` you would sum the value
 
 **Answer:** Yes, it is possible.  However, it requires somewhat advanced techniques.  Optic combinators do not accumulate results themselves.  What they can do, however, is to create monadic operations that can among many others things, accumulate state while performing transformations.  The way to do this is to use [`L.traverse`](https://github.com/calmm-js/partial.lenses#L-traverse) with a [state monad](https://wiki.haskell.org/State_Monad) (actually, an [applicative](https://en.wikibooks.org/wiki/Haskell/Applicative_functors) is enough).
 
-So, first we need a state monad implementation:
+So, first we need a [Static Land](https://github.com/rpominov/static-land) compatible state monad implementation:
 
 ```js
 // This helper just augments a monad with some required derivable functions
