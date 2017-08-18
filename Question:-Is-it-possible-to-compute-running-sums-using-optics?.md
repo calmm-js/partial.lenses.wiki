@@ -25,13 +25,13 @@ const State = {
 
 The above implementation is general purpose and not specific to just this problem.
 
-We can then define a function that uses the state monad to keep the running sum in the state:
+We can then define a function that uses the state applicative to keep the running sum in the state:
 
 ```js
 const accum = x => State.mapState(R.add(x))
 ```
 
-And then we can use traverse to build up state monad operations to compute the running sums:
+And then we can use traverse to build up operations and run them to compute the running sums:
 
 ```js
 State.run(0, L.traverse(State, accum, L.values, {x: 2, y: -1, z: 3}))
