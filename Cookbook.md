@@ -44,7 +44,7 @@ This function converts a [JSON Pointer](https://tools.ietf.org/html/rfc6901) in 
 
 `R` is [Ramda](https://github.com/ramda/ramda).
 
-See it in action on the partial.lenses Playground: [JSON Pointer](https://goo.gl/ihusS3)
+See it in action on the partial.lenses Playground: [JSON Pointer](https://goo.gl/B1Y6cB)
 
 ```JavaScript
 const JSONPointer2Optic =
@@ -52,8 +52,11 @@ const JSONPointer2Optic =
                     ( R.length )
                )
                ( _ => L.identity )
-               ( R.o( R.map( R.o( R.replace( '~0', '~' ) )
-                                ( R.replace( '~1', '/' ) )
+               ( R.o( R.map( R.ifElse( R.test( /^([0-9]|[1-9][d]+)$/ ) )
+                                     ( Number )
+                                     ( R.o( R.replace( '~0', '~' ) )
+                                          ( R.replace( '~1', '/' ) )
+                                     )
                            )
                     )
                     ( R.tail )
