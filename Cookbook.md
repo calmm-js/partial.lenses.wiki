@@ -42,45 +42,33 @@ R.identity( { d1, d2 } )
 ### Convert JSON Pointer to Optic
 This function converts a [JSON Pointer](https://tools.ietf.org/html/rfc6901) in [JSON String Representation format](https://tools.ietf.org/html/rfc6901#section-5) to a valid partial.lenses optic.
 
-`R` is [Ramda](https://github.com/ramda/ramda).
-
-See it in action on the partial.lenses Playground: [JSON Pointer](https://goo.gl/DcuutU)
+See it in action on the partial.lenses Playground: [JSON Pointer](https://goo.gl/v7Nahj)
 
 ```JavaScript
-const JSONPointer2Optic =
-  R.o( R.ifElse( R.o( R.equals( 1 ) )
-                    ( R.length )
-               )
-               ( _ => L.identity )
-               ( R.o( R.map( R.cond( [ [ R.test( /^([0-9]|[1-9][d]+)$/ )
-                                       , x =>
-                                           L.iftes( y =>
-                                                      !( y instanceof Object )
-                                                      || Array.isArray( y )
-                                                  , Number( x )
-                                                  , x
-                                                  ) 
-                                       ]
-                                     , [ R.equals( '-' )
-                                       , x =>
-                                           L.iftes( y =>
-                                                      !( y instanceof Object )
-                                                      || Array.isArray( y )
-                                                  , L.append
-                                                  , x
-                                                  ) 
-                                       ]
-                                     , [ _ => true
-                                       , R.o( R.replace( '~0' )( '~' ) )
-                                            ( R.replace( '~1' )( '/' ) )
-                                       ]
-                                     ] 
-                                   )
-                           )
-                    )
-                    ( R.tail )
-               )
-     )
-     ( R.split( '/' ) )
+const pointer = s =>
+  { const o = f => g => h => f(g(h))
+    const isArray = x => !(x instanceof Object) || Array.isArray(x)
+    return(
+      o(xs =>
+           1 === xs.length
+             ? L.identity
+             : o(ys =>
+                    ys.map(x =>
+                             /^([0-9]|[1-9][d]+)$/.test(x)
+                               ? L.iftes(isArray, Number(x), x)
+                               : '-' === x
+                               ? L.iftes(isArray, L.append, x)
+                               : o(y => y.replace('~0', '~'))
+                                  (y => y.replace('~1', '/'))
+                                  (x)
+                          )
+                )
+                (x => x.slice(1))
+                (xs)
+       )
+       (p => p.split('/'))
+       (s)
+    )  
+  }
 ```
 [^ Back to Top](#recipes)
