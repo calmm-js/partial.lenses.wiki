@@ -1,3 +1,62 @@
+Link to [playground](https://calmm-js.github.io/partial.lenses/playground.html#PTAEBUAsEsGdTqAhgO2QB3QJwPYA9oBbJAF2hzRwDMAoEOsUUSEk9WALhAHNoTIArgCMAdAGMchYAGscAGxwATFAE9gRQgJJIh0OXxUBaSAFM56E1gYNQA2NBTdQABSRYySOaAAyJlLBNYESYAQVBpFBwAdzQA4hQyMVBFaCoqSz8xEwR4fhMbEiwTUkI-ElBqUAADARRFEyoHE0Uq4IhTItBiFVAhbJw8rFA41ESbFLSMlCzcyFJQMVRQfWkzHr7QRrxmkRoaCX9ynHZQAF5QAG8aABJ0O0gOUDx4U4A+UABtbxFYATToPAACgADABKAA0Ph+JhIAHl0IDnqCALrgm61WAwKgkR7PM7vL4ibANAEgiFQgJwhFI1E3WDofRZR5ubgvd7fAIAR0BLKCxARgI+QkhKEhInFz2RoPxnw5jJMgOFvQA1ChyRyYfDEbAUaCIXSYY8NVS0dcMYbQIDxUSdTLCdhjrAreL2OqREVCDgAG4meG066lLDcExGkRIWD2bgoeGmpCYOQqUOeiYqeE0AC+ewOsHKJBw4CwqFgVBwWEIZwQhE02l0+hIKgAEmYLEM3hSTNyaNbYUIAFYmMQkERlLDQQKAjRaHR6AxN8yWUFd-mAwWrFSQr2eAQmKUyx0fNfI0AAfgq7APJhUyMBm7k28Xjw+wAAesCAD4fACMhgAnMiPsCv7IgAVNcwAiCQgQkICa7Sqe3ypJBTohFghYqCIcAoWhkIAHICIQfRYDBl7krBoCPGuaJ5gWRYlmWN5biYuqLvsFA5rY6CKKQ2TnICiiwJCxzSm23yFLRpaEIC1GFv4dGSUJkL8SxAicdxw54JBdQVsR66bGqe7noe2nWrywnsiIyapKm1IylQKDOmGQYCU8ep7CAoCGJ5oAAKJ4EghAMoEHmeXsCjcICoCfpCKlcZBgoAOR4PFqKXLc9yPvFKjJem0osWFEUAEzRapcUXOmkIXHgjwXImlwAF7VdclKPAA7Om7WQkg1VCI1dyYo+f7tTloB5Tg4WgAAzMVsUKl+kJFZNKUXGl-WfAALMiw2jeNa3TdxgpRaAC0XF1nyfgtn4tZCn4AKybUtBXVady30vKj5zZF11TZFG2be1uWhWNEU3XtpWnSDvSPBN5WXD1qVxgytV4DKyPAUd-0jYD4UAAUAGygwqJ2PBDcPQxVAaWMG3WPPjCytRjyklSY6maYogLxdcSBaDg8WQgxd4mIJfYDiQZlMDF+04MLg6gG+b6XDDt73ouEuQSzfhsxzXN5lhSBZXzSuCxU0uizKqsKlL-Yy3LnwpYbrn5aAV0cTNgJlRVNAljgjXazguu1VcwI+9z1U0EIbjBzrqF6716WfIlvOgJlifxXV2WZu1GYZ65NDm+rdTs5ziiKNoSV86XgmjrwKCeGLpbQNXnigMqlql6AaP143cgO0DoAABwE27oDYNATKRQVE2gDDFwj2Py1IMXpePMCIh9wzQA)
+
+```js
+// This is an approximation of
+//
+//   https://github.com/kolodny/immutability-helper
+//
+// using Partial Lenses.  A known semantic difference is the
+// treatment of `undefined`.  There may be other semantic
+// differences that can likely be fixed.
+
+const ops = {
+  $push: xs => [L.suffix(0), L.setOp(xs)],
+  $unshift: xs => [L.prefix(0), L.setOp(xs)],
+  $splice: args => L.seq(args.map(([b, n, ...xs]) => [L.slice(b, b+n), L.setOp(xs)])),
+  $set: L.setOp,
+  $unset: (...ps) => [L.props(...ps), L.removeOp],
+  $merge: L.assignOp,
+  $apply: L.modifyOp
+}
+
+const toTransform = immutabilityHelper => L.seq(
+  ...Object.entries(immutabilityHelper)
+  .map(([key, value]) => ops[key] ? ops[key](value)
+       : [/^0|[1-9][0-9]*$/.test(key) ? L.iftes(Array.isArray, Number(key), key) : key,
+          toTransform(value)]))
+
+const update = (ds, op) => L.transform(toTransform(op), ds)
+
+update.extend = (key, fn) => ops[key] = (...args) => L.modifyOp(x => fn(...args, x))
+
+// --- Examples ---
+
+log( 1, update(['x'], {$push: ['y']}) )
+
+log( 2, update({}, {x: {y: {z: {$set: 7}}}, a: {b: {$push: [9]}}}) )
+
+log( 3, update([1, 2, 3], {$push: [4]}) )
+
+log( 4, update([1, 2, {a: [12, 17, 15]}], {2: {a: {$splice: [[1, 1, 13, 14]]}}}) )
+
+log( 5, update({a: 5, b: 3}, {b: {$apply: x => x * 2}}) )
+
+log( 6, update({a: 5, b: 3}, {$merge: {b: 6, c: 7}}) )
+
+update.extend('$auto', (value, object) =>  update(object || {}, value))
+update.extend('$autoArray', (value, object) => update(object || [], value))
+log( 7, update({}, {
+  foo: {$autoArray: {
+    0: {$auto: {
+      bar: {$autoArray: {$push: ['x', 'y', 'z']}}
+    }}
+  }}
+}))
+
+update.extend('$addtax', (tax, original) => original + (tax * original))
+log( 8, update({ price: 123 }, {price: {$addtax: 0.8}}) )
+```
+
 Link to [playground](https://calmm-js.github.io/partial.lenses/playground.html#PTAEEEAdIJwewB4EsC2BDALkgdgc1ABYYaQDOAXCLkhgQK4BGAdAMZwrADWcANnACbYAnsFQo6GNAyQ8aQgLQEApj0hKYoAO40CoAApoYWND1AAZJdlJLSAKFtsrGUHUj9MS0AF5QAClKSGEoANKBwkACU3gB85kwYMGhWAGZwMCi+4aEBHhH2IKDyRaAA8mqJWHBWhUX2jgGgACSQdKS6PgikMaAA2mZMpHTJyUgIvgAMEaH91hhlvp0RALoOVQ2NdFYESMnOHV1esX1MsEojY5PTA0pzkAuky6tOTaSQsiyePr4ModihTADFt1jqR3kpvqEGABqbBTOKzeaLFb1ZyNWbeeE3MpPdabdFfAEnB7A-qwcKkXyEshw-owJQoOAANyUZWRa1RKHUuE+cTQpFISFw2GxKKaaGgPCEGP6DP4OyE2NsBSK8lAABV6W8PGEGAArJQsZxsFDSbCYNI1eR1dnq6VMBiJbAsAj5MAq0AAUQQaBQbxslutzz4+B89V4SiYwddoAABaBYy43B5fD0AOQIVNLUIAb2arQI5F6qaEmYAvnlg75QABGUKudxBFPpzOhPNtJslpYRKJ5JVgONxxMN8EoIQ5hCF7NCScAL0naJuhYA7KXV6E0JOGPOWm1Cz0AJxLVfl2yV0AAJjrScb2dLoTVvmzE9AU9nhYXGF8S4ia9AG5fW5NDuBApoeP7lj20YDvG9bJj0tYXqEADMWYvm2Ba9AALEeFZwLgVZIVew4pghl6gChrbASm2HdqAvYFNBQ5waROb-vBZHVkuoTVgArEeqHZuek7-rmrxgnu8HcdxhE1thR6rrh+GgJhRHMaEZHZmx1YcVxNZ8aWqE9GRD6ae+YlIB8vgIdZMnVphP7LJBfYJoOsE3v+PGQoWSF3gB87im806gAg3QhQAVBeCmnnhVaeUx7mFnFgE+fej6AY0AWSgsoWgBF54OU5DEJvF4KmaASXeb5uacjA3KboWABsoQsMuUVnk1JWPh5Xnkb5jQ1dyaWNc1rW0fRYBuaVVXOXGqRwP5EhwOAMCJEF2YzQm4wLRg80vht0EMIY21LStaBrehe7NqExaptdM5lqW+2gKuG0vQUJ5nrpk2Pr5PQAERzX9oTjKEf2HTAQNAfmTYZtdJZ3Zmjl0dGk1MEoCBBNg-C+KmGX8Pwkiw34hOhGkgo4CYUSHGEMDk2aphQsTaDhTTdOU3kop4-warMxihPdBlEpCJktPUPT3Rk2LJigIzvj8xFksUzw3Ybd92agLAFlKIW2lIc9Oaax8-n44ThbjEwAAcbUxaAFuqTeGu00bNbnnrvkmYb2tivjPMXJbBV0UAA)
 
 ```js
