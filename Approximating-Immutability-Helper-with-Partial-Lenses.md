@@ -1,4 +1,4 @@
-Link to [playground](https://calmm-js.github.io/partial.lenses/playground.html#PTAEBUAsEsGdTqAhgO2QB3QJwPYA9oBbJAF2hzRwDMAoEOsUUSEk9WALhAHNoTIArgCMAdAGMchYAGscAGxwATFAE9gRQgJJIh0OXxUBaSAFM56E1gYNQA2NBTdQABSRYySOaAAyJlLBNYESYAQVBpFBwAdzQA4hQyMVBFaCoqSz8xEwR4fhMbEiwTUkI-ElBqUAADARRFEyoHE0Uq4IhTItBiFVAhbJw8rFA41ESbFLSMlCzcyFJQMVRQfWkzHr7QRrxmkRoaCX9ynHZQAF5QAG8aABJ0O0gOUDx4U4A+UABtbxFYATToPAACgADABKAA0Ph+JhIAHl0IDnqCALrgm61WAwKgkR7PM7vL4ibANAEgiFQgJwhFI1E3WDofRZR5ubgvd7fAIAR0BLKCxARgI+QkhKEhInFz2RoPxnw5jJMgOFvQA1ChyRyYfDEbAUaCIXSYY8NVS0dcMYbQIDxUSdTLCdhjrAreL2OqREVCDgAG4meG066lLDcExGkRIWD2bgoeGmpCYOQqUOeiYqGM3Eg4bjcOQhy3Wqi2t4Ukzc-N8uOAqh2qiQ77J1Kp6kygCEeF1oJoAF89gdYOUM+AsKhYFQcFhCGcEIRNNpdPoSCoABJmCxDIsa7k0a2woQAKxMYhIIjKWGggUBGi0Oj0BmX5ksHZE-MBgtWKkhXs8AhMUpljo+b7IqAAD8FTsABJgqMigKfnI34do8HzAAAesCAA+HwAIyGAAnMiHzArhyIAFTXMAIgkIEJCAm+0qgd8qSUU6IRYEOKgiHALFsZCAByAiEH0WA0ZB5K0aAjxvmiA5Dv4o7jjBX4mO2PYUH2tjoIopDZOcgKKLAkLHNK64UTJI5joQgLScOckWYZkJ6R2NACBpWnHnglF1JOwnvpsap-uBgFedavJGeyT5KA2Wp4DKVAoM6YZBvpTx6nsICgIYGWgAAongSCEAygTpRlewKNwgKgJhkLOZplGCgA5HgdWopctz3IhdUqE1nbSo5pXlQATFVLm1RcnaQhceCPBciaXAAXlN1yUo8ADsnZrZCSBTUIC13JiiF4Wt3WgL1mblQAzENNUKlhkKDaAZ3NRcrV7Z8AAsyJHSdZWgK9l1aYKlWgHdFybZ8mF3Zhy2QphACsH2Pf1U2g099LyohN0VdDF0Ve9H1rT1JWnaAMN-SNoMk70jxnWNlzbS1cYMjN0VFtFxFA-jx2E2VAAFABspMKiDjwU3T1PjQGljBltjz8wsK0c451WuSY7l+IogJ1dcSBaDgdWQgpcEmAZe4HiQoVMErtU4Cbh6gGhaGXDTsHwR2lsmG5Hnq5r2sZlxSCdfrztGxUNtmzKbuAtb+62-bnzNUHKV9aAUPqVdgKjeNNCjjgC0+zgfszVcwK5zrU00EIbgl77rH+ztbWfA1eugB1Td1bNXXdmtXadylTnDe7KuexrWuKIo2iNfr48GaevAoJ45tjtAs+eKAyqWuPoBs4vy9yInRMABwC+noDYNATIVf1Z2gDTFyn+fT1IKP4+PMCIj7wrXPlThR9C5sngBDfa4GYsw5nakgLqPUgA)
+Link to [playground](https://calmm-js.github.io/partial.lenses/playground.html#PTAEBUAsEsGdTqAhgO2QB3QJwPYA9oBbJAF2hzRwDMAoEOsUUSEk9WALhAHNoTIArgCMAdAGMchYAGscAGxwATFAE9gRQgJJIh0OXxUBaSAFM56E1gYNQA2NBTdQABSRYySOaAAyJlLBNYESYAQVBpFBwAdzQA4hQyMVBFaCoqSz8xEwR4fhMbEiwTUkI-ElBqUAADARRFEyoHE0Uq4IhTItBiFVAhbJw8rFA41ESbFLSMlCzcyFJQMVRQfWkzHr7QRrxmkRoaCX9ynHZQAF5QAG8aABJ0O0gOUDx4U4A+UABtbxFYATToPAACgADABKAA0Ph+JhIAHl0IDnqCALrgm61WAwKgkR7PM7vL4ibANAEgiFQgJwhFI1E3WDofRZR5ubgvd7fAIAR0BLKCxARgI+QkhKEhInFz2RoPxnw5jJMgOFvQA1ChyRyYfDEbAUaCIXSYY8NVS0dcMYbQCc3rKibh2IDxUSdZDvkVCDgAG4meG066lLDcExGkRIWD2bgoeGmpCYOQqYPuiYqKM3Eg4bjcORBzZsikmbmOqh8mOAqgyj5UF0iROpZPUmUAQjwutBNAAvnsDrBymnwFhULAqDgsIQzghCJptLp9CQVAAJMwWIbWjXcmiO2FCABWJjEJBEZSw0ECgI0Wh0egMC-Mllb1ZLgtWKkhHs8AhMUplx1gHyfyNAAD8FTsL+JgqMigKvnI76to8HzAAAesCAA+HwAIyGAAnMiHzAlhyIAFTXMAIgkIEJCAk+0pAd8qRkbAgIhFg-YqCIcBMSxkIAHICIQfRYJRYHklRoCPE+aK9v2-hDiOkFviYLadhQ3a2OgiikNk5yAoosCQsc0orqRUmDsOhCApJA4yWZ+mQjprY0AIakaQeeBkXUY6Cc+mxql+IF-mOLIyt8NZUHWiIylQKA8gGkLNvZICgIYSWgAAongSCEAygSJUlewKNwgKgGhkKOepZGCgA5HgFWopctz3HBFUqDVbbSvZ+WFQATCVTnlRcbaQhceCPBc8aXAAXiN1yUo8ADsbYLZCSAjUIU13JicHYQtrWgO16aFQAzD1ZUKuhkLdaAB21Rc9UbZ8AAsyI7XtBWgPdx0aYKxWgBdFzLZ8aEXWhs2QmhACsT3XZ1I3-Td9LynBZ1FaDR1FY9T0LW1eX7aAYMfX1-1470jwHQNlyrXVMYMmNeAyrTBE-Zju3YwVAAFABs+MKn9jxExTpODX6liBitjycwsc1M-ZpXOSYrl+IogIVdcSBaDgFWQnJ0EmHp267iQBnvKpJ2Ajget7qAyHIZcZNQTBrYy2RLluYryuq2mHFIM1mt2zrFTmwbMqOwqZs7hbVufLVvt6jQHWgCDxuff1g00EOOBTe7OCe2NVzAhnasjTQQhuPnHvMV7a0NZ8VUa6ATW1xV40tR2C3ti3McOb1JjOwrSsq4oijaNVmtD3pR68CgniGxU48OJ4oDKqA5lIPTM-QBPU+tnHAAcXOAhclpHkyRWdQdoBkxc2DQMfN1IAPQ+PMCIjb1LLOFZhe885sngBBf1xphmLMjUkAtTakAA)
 
 ```js
 // This is an approximation of
@@ -14,10 +14,10 @@ const ops = {
   $unshift: xs => [L.prefix(0), L.setOp(xs)],
   $splice: args => L.seq(args.map(([b, n, ...xs]) => [L.slice(b, b+n), L.setOp(xs)])),
   $set: L.setOp,
-  $unset: (...ps) => [L.props(...ps), L.removeOp],
+  $unset: ps => [L.props(...ps), L.removeOp],
   $merge: L.assignOp,
   $apply: L.modifyOp,
-  $toggle: (...fs) => L.seq(...fs.map(f => [f, L.modifyOp(x => !x)]))
+  $toggle: fs => L.seq(...fs.map(f => [f, L.modifyOp(x => !x)]))
 }
 
 const toTransform = immutabilityHelper => L.seq(
@@ -28,7 +28,7 @@ const toTransform = immutabilityHelper => L.seq(
 
 const update = (ds, op) => L.transform(toTransform(op), ds)
 
-update.extend = (key, fn) => ops[key] = (...args) => L.modifyOp(x => fn(...args, x))
+update.extend = (key, fn) => ops[key] = arg => L.modifyOp(x => fn(arg, x))
 
 // --- Examples ---
 
@@ -47,11 +47,11 @@ log( 6, update({a: 5, b: 3}, {$merge: {b: 6, c: 7}}) )
 update.extend('$auto', (value, object) =>  update(object || {}, value))
 update.extend('$autoArray', (value, object) => update(object || [], value))
 log( 7, update({}, {
-  foo: {$autoArray: {
-    0: {$auto: {
-      bar: {$autoArray: {$push: ['x', 'y', 'z']}}
-    }}
-  }}
+  foo: {$autoArray: {
+    0: {$auto: {
+      bar: {$autoArray: {$push: ['x', 'y', 'z']}}
+    }}
+  }}
 }))
 
 update.extend('$addtax', (tax, original) => original + (tax * original))
