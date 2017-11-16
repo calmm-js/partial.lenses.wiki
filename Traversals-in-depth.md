@@ -23,7 +23,7 @@ Let's open that up:
 -> c t
 ```
 
-So, what a traversal does is that it builds an operation. For example, suppose you'd use [L.elems](https://github.com/calmm-js/partial.lenses#L-elems) on the list `['a', 'b']` with applicative `A` and function `toA`. The operation that gets built ends up looking a bit like this:
+So, what a traversal does is that it builds an operation. For example, suppose you'd use [L.elems](https://github.com/calmm-js/partial.lenses#L-elems) on the list `['a', 'b']` with [applicative](https://github.com/rpominov/static-land/blob/master/docs/spec.md#applicative) `A` and function `toA`. The operation that gets built ends up looking a bit like this:
 
 ```
 A.ap(A.map(R.prepend,
@@ -33,7 +33,7 @@ A.ap(A.map(R.prepend,
           A.of([])))
 ```
 
-What that does is that indeed maps the elements of the list `['a', 'b']` to operations using the given `toA` function. It then uses the operations of the applicative `A`, namely `of`, `map`, and `ap`, to build an operation that creates a list with the same structure as the original list, but using the results that the operations returned by `toA` produce.
+What that does is that indeed maps the elements of the list `['a', 'b']` to operations using the given `toA` function. It then uses the operations of the [applicative](https://github.com/rpominov/static-land/blob/master/docs/spec.md#applicative) `A`, namely `of`, `map`, and `ap`, to build an operation that creates a list with the same structure as the original list, but using the results that the operations returned by `toA` produce.
 
 What operations on traversals, like [collect](https://github.com/calmm-js/partial.lenses#L-collect) and [modify](https://github.com/calmm-js/partial.lenses#L-modify) and all the rest, do is that they call the traversal function with an appropriate applicative and a function to map targeted elements to the applicative. The traversal then builds the operation. Finally the operation is executed, returning the desired end result, which might be a new data structure or something computed from the elements targeted by the traversal.
 
