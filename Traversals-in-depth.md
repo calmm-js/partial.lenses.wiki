@@ -39,7 +39,7 @@ What that does is that indeed maps the elements of the list `['a', 'b']` to oper
 
 What operations on traversals, like [collect](https://github.com/calmm-js/partial.lenses#L-collect) and [modify](https://github.com/calmm-js/partial.lenses#L-modify) and all the rest, do is that they call the traversal function with an appropriate applicative and a function to map targeted elements to the applicative. The traversal then builds the operation. Finally the operation is executed, returning the desired end result, which might be a new data structure or something computed from the elements targeted by the traversal.
 
-In the case of [collect](https://github.com/calmm-js/partial.lenses#L-collect) the applicative where the `of`, `map`, and `ap` operations actually kind of ignore their arguments:
+In the case of [collect](https://github.com/calmm-js/partial.lenses#L-collect) the applicative operations, `of`, `map`, and `ap`, actually kind of ignore their arguments:
 
 ```js
 const CollectA = {
