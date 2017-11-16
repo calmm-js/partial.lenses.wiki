@@ -1,9 +1,11 @@
 In the PL library, a [traversal](https://github.com/calmm-js/partial.lenses#traversals) is a function with the following signature:
 
-`(Maybe s, Index, Applicative c, (Maybe a, Index) -> c b) -> c t`
+```js
+(Maybe s, Index, Applicative c, (Maybe a, Index) -> c b) -> c t
+```
 
 Let's open that up:
-```
+```js
 (
   // An optional data structure to operate on:
   Maybe s,
@@ -25,11 +27,11 @@ Let's open that up:
 
 So, what a traversal does is that it builds an operation. For example, suppose you'd use [L.elems](https://github.com/calmm-js/partial.lenses#L-elems) on the list `['a', 'b']` with [applicative](https://github.com/rpominov/static-land/blob/master/docs/spec.md#applicative) `A` and function `toA`. The operation that gets built ends up looking a bit like this:
 
-```
+```js
 A.ap(A.map(R.prepend,
            toA('a', 0)),
      A.ap(A.map(R.prepend,
-                toA('b', 0))
+                toA('b', 1))
           A.of([])))
 ```
 
@@ -39,7 +41,7 @@ What operations on traversals, like [collect](https://github.com/calmm-js/partia
 
 In the case of [collect](https://github.com/calmm-js/partial.lenses#L-collect) the applicative where the `of`, `map`, and `ap` operations actually kind of ignore their arguments:
 
-```
+```js
 const CollectA = {
   of: _ => [],
   map: (_, result) => result,
@@ -49,9 +51,9 @@ const CollectA = {
 
 In this case there is no need to separately execute the operation, because it directly computes the end result we want. 
 
-Here is the [above as a playground](https://calmm-js.github.io/partial.lenses/playground.html#MYewdgzgLgBAwiANogpsKBBGBeGBvAKBADMAuGAfRwD4YBtAXQBoCBbAQwAdyAKCpmACcUEAK6IoAShpCR4qCy69EACwgDBa6dlqMAdKDDB2UHqvVCtBAL4ECAGT0pUrCDzoBGAQCZmMUWAAJijEAJZgKIECCMhomAIAHjJ0CQySQA)
+Here is the [above as a playground](https://calmm-js.github.io/partial.lenses/playground.html#MYewdgzgLgBAwiANogpsKBBGBeGBvAKBADMAuGAfRwD4YBtAXQBoCBbAQwAdyAKCpmACcUEAK6IoAShpCR4qCy69EACwgDBa6dlqMAdKDDB2UHqvVCtBAL4ECAGT0pUrCDzoBGAQCZmMUWAAJijEAJZgKIECCMhomAIAHjJ0CQySQA).
 
-The current internal implementation of [collect](https://github.com/calmm-js/partial.lenses#L-collect) in PL is quite different from the above discussion, because it has been heavily optimized taking advantage of internal knowledge about how optics are implemented internally. (The library provided version of [collect](https://github.com/calmm-js/partial.lenses#L-collect) also ignores `undefined` elements.)
+The current internal implementation of [collect](https://github.com/calmm-js/partial.lenses#L-collect) in PL is quite different from the above discussion, because it has been heavily optimized taking advantage of internal implementation details. (The library provided version of [collect](https://github.com/calmm-js/partial.lenses#L-collect) also ignores `undefined` elements.)
 
 Some more examples of traversals:
 * [updating a tree](https://calmm-js.github.io/partial.lenses/playground.html#MYewdgzgLgBBCGBbADgGwKYBUBO70wF4YBvAKCgE9l0AuGAcgDMQR6AaU5bEZCO4qNniRm2RHXrcQUegF8OwABYBLVABNcYOgG0ylahIBG8bO07de-MCAmDhERt0RyFK9Zp0BdUvJLkqtAzGAF5mXDx8JHYiIGISFOgQLqRKqhroWjC6-gYMzMZhFpECQjFxDAnwismp7hlePt6yTaQp4NAw0Q6xiBCYhDAAMgB0qPDBFAAUuMCEAHxDw4alSpNk4ZZRpd3lIzxQyuDwqPIpbumZ2iPoGL1sMDNNAJRPraggAOaTi6CoGMBQSZdUS9TD3BAoDA4PBPGCvUgjRAgNTKRhTYE9Pr3ABKwygIAAqshqNhwUg0FhcOgnkA)
