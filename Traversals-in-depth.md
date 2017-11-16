@@ -52,3 +52,6 @@ In this case there is no need to separately execute the operation, because it di
 Here is the [above as a playground](https://calmm-js.github.io/partial.lenses/playground.html#MYewdgzgLgBAwiANogpsKBBGBeGBvAKBADMAuGAfRwD4YBtAXQBoCBbAQwAdyAKCpmACcUEAK6IoAShpCR4qCy69EACwgDBa6dlqMAdKDDB2UHqvVCtBAL4ECAGT0pUrCDzoBGAQCZmMUWAAJijEAJZgKIECCMhomAIAHjJ0CQySQA)
 
 The current internal implementation of [collect](https://github.com/calmm-js/partial.lenses#L-collect) in PL is quite different from the above discussion, because it has been heavily optimized taking advantage of internal knowledge about how optics are implemented internally. (The library provided version of [collect](https://github.com/calmm-js/partial.lenses#L-collect) also ignores `undefined` elements.)
+
+Some more examples of traversals:
+* [updating a tree](https://calmm-js.github.io/partial.lenses/playground.html#MYewdgzgLgBBCGBbADgGwKYBUBO70wF4YBvAKCgE9l0AuGAcgDMQR6AaU5bEZCO4qNniRm2RHXrcQUegF8OwABYBLVABNcYOgG0ylahIBG8bO07de-MCAmDhERt0RyFK9Zp0BdUvJLkqtAzGAF5mXDx8JHYiIGISFOgQLqRKqhroWjC6-gYMzMZhFpECQjFxDAnwismp7hlePt6yTaQp4NAw0Q6xiBCYhDAAMgB0qPDBFAAUuMCEAHxDw4alSpNk4ZZRpd3lIzxQyuDwqPIpbumZ2iPoGL1sMDNNAJRPraggAOaTi6CoGMBQSZdUS9TD3BAoDA4PBPGCvUgjRAgNTKRhTYE9Pr3ABKwygIAAqshqNhwUg0FhcOgnkA)
