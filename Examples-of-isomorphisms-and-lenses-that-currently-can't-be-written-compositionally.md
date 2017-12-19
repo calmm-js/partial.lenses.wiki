@@ -2,7 +2,7 @@ Feel free to add examples of complex isomorphisms and lenses that you had to wri
 
 ## Selecting items from an object (or array?) based on a list of selected identifiers
 
-By @rikutiira
+By [@rikutiira](https://github.com/rikutiira)
 
 ```JavaScript
 var selected = [{ group: 'group1', id: 1 }, { group: 'group2', id: 3 }]
