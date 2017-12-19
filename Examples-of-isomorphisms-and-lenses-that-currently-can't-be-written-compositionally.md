@@ -1,0 +1,1 @@
+Feel free to add examples of complex isomorphisms and lenses that you had to write from scratch using `L.iso` or `L.lens`.  The idea is to collect examples here so that it would be easier to recognize potential generalized combinators to be added to Partial Lenses.
