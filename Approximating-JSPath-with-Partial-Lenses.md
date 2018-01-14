@@ -73,7 +73,7 @@ parameter.
 Comparison operators are promoted to operate on sets (arrays) of elements.
 
 ```js
-const promote x => R.is(Array, x) ? x : [x]
+const promote = x => R.is(Array, x) ? x : [x]
 
 const cmpOp = (lhs, op, rhs) => data => {
   const lhss = promote(lhs(data))
