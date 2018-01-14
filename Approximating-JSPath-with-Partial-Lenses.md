@@ -1,10 +1,10 @@
 [JSPath](https://github.com/dfilatov/jspath) is a DSL for querying JSON.
 
-This describes is the beginnings of a translation of `JSPath` queries to Partial
-Lenses expressions.  The translation is based on the description of the
-semantics in the [JSPath](https://github.com/dfilatov/jspath) documention and
-some expriments in the REPL with JSPath.  The rules are not (yet) complete and
-might contain errors.
+This is the beginnings of a translation of `JSPath` queries to Partial Lenses
+expressions.  The translation is based on the description of the semantics in
+the [JSPath](https://github.com/dfilatov/jspath) documentation and some
+experiments in the REPL with JSPath.  The rules are not (yet) complete and might
+contain errors.
 
 ```js
       JSPath(path, data)  ~  collectM(P"path", data)
@@ -61,13 +61,13 @@ Predicates are translated to functions that take the data at the focus as their
 parameter.
 
 ```js
-           F"lhs || rhs"  ~  orOp(F"lhs", F"rhs")
-           F"lhs && rhs"  ~  andOp(F"lhs", F"rhs")
-      F"lhs arithOp rhs"  ~  binOp(F"lhs", O"arithOp", F"rhs")
-           F"!predicate"  ~  negate(F"predicate")
-        F"lhs cmpOp rhs"  ~  cmpOp(F"lhs", C"cmpOp", F"rhs")
-             F"constant"  ~  R.always(constant)
                  F"path"  ~  collectM(P"path")
+             F"constant"  ~  R.always(constant)
+           F"!predicate"  ~  negate(F"predicate")
+           F"lhs && rhs"  ~  andOp(F"lhs", F"rhs")
+           F"lhs || rhs"  ~  orOp(F"lhs", F"rhs")
+        F"lhs cmpOp rhs"  ~  cmpOp(F"lhs", C"cmpOp", F"rhs")
+      F"lhs arithOp rhs"  ~  binOp(F"lhs", O"arithOp", F"rhs")
 ```
 
 Comparison operators are promoted to operate on sets (arrays) of elements.
