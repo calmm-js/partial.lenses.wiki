@@ -1,3 +1,5 @@
+The [Partial Lenses Implementation](https://calmm-js.github.io/partial.lenses/implementation.html) document should also be helpful for understanding traversals.
+
 In the PL library, a [traversal](https://github.com/calmm-js/partial.lenses#traversals) is a function with the following signature:
 
 ```js
