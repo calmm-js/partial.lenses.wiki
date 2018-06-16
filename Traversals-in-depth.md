@@ -15,7 +15,7 @@ Let's open that up:
   // An (optional) informational index to pass along:
   Index,
 
-  // A Static Land applicative to build the operation:
+  // A Static Land applicative to build the operation with:
   Applicative c,
 
   // A function to map a targeted (optional) element
