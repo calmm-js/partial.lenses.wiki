@@ -6,11 +6,12 @@ The intention is to give the reader one way to *gain some insight* into the expr
 
 It should also be noted that this is not how Partial Lenses are designed to be used.  The idea with Partial Lenses is to compose an optic that targets a number of elements in a data structure and then lets you perform various operations on those elements, while also maintaining invariants of said data structure.  Most of the below examples encapsulate the used optics, which means that they can no longer be used as optics, which essentially defeats the advantages that optics can provide for manipulating more complex data structures in a compositional manner.
 
-Link to [playground](https://calmm-js.github.io/partial.lenses/playground.html#MYewdgzgLgBAYjAvDAMgOggUygCnQSwBNMwp8oBPAGhgDMBDAGywEoAoUSWAFSVQ2x40REmUo0oAJwCumdp2gx6hAFbTFyHLTA18NAB4QWSAHz8AtiEL5aFHHro6Yh+eEVNGfHMANHT-D28adExGTHMIX1cuJUYAd3oKCD50LFwCYlJyCmj3MAovH2c-RDN0enyg-lDwyOLc2HoAByaSQhSBdLRm1rBCBqUICBBgDrSON0ahkYAFeigACzHsCZjOYHmvQxok41L+UEYw4FwAbRCwiOC0GoiAXRpT7Zgku4HOduRgZP30AHNBOgPjg0KDvix3uAoPR8JAtlF-OgQJIcOcbpc6gQIDh9CwHvVVopQNJSAAhAqaWgI35oYmkCAAQWxVOqGKihNg1mmo2Q6Ek4RAADdMByYFzhsA5osOvzLMLRYRJCAml4nC5EWhZULMEImvzaPh9DgwCx2QpOUqmih6BoYMbqWVNQLhUIINJaAajSazZM6PhGFBMJItvgAEYO-hal1o26YtAksJDHFhvE+mIGvoh8P1DVYY5nC61a5xBYkZOh1ME81+voAST6mH0WYjqRqJyZOBxuj2Zn0Ya7MHwxgA-IOYAAuGAk4gZzCEa6xtOKWiMeaBsAdQ75oQrtckAa0ZEAUXowCWmj7ACZpC20IfJCez8nrwu2VXfaXlB0AbgAAwDEQskob9AWETIxByUUbCPZhMEKCQaDkDUfyEaDYKqKBEIhKCG30AB5Wh4RzfYM0IetiCNf5QPwbFcVNd8YlhcgZWdHV0FXaAAMgINYE0Bx9FvNJXUYfBgB1PQh0efR8RcHCsEkKAGSOLwHCSQTQIgESxPsbsdjqWTq1hQNJAgVoTLgzR9JKR0t0wE5UULK47QEwcezHUdTn0u4JxgJ58UciAZKMUUVBAWEvDqIY3PQULYRwONFxgKLRQ43j+BQ9ibSgAYwjhXk0FyiAUpICByMbPh8H8fBisgKVzxgFV9iaGqIBmS0+Easxmurcxmg6SxrFsIQzxAEAsBxXNMFqBlJEkRIUHwABrHVcRgUcAp89BBSYWQjAGcxMAqfrDrAIRY32oMAS8RgaEkaLuiGfA-lOjJRGyW6aEYAYwHACy7SKdUaR+sAdSKAKl1gH60qorpQHMJpLlEb7pXyn9RRAQjUewethXMnB-3R8xmM0Ra6hAe6ozYtA9WVbFQTQUn6PJ9Hcf6qwbAoUUmnmeqYa5nmjwARy8JoDBocnkMEU5Rf4GicUrZnq25xY8ODTR5wagx7pQ6Xrm2xhZFVnB+hkgZlYWABleYaINTAfn+mgZdWmkdZl4BTa50TFpFsntdAmmmjp0FA6Zs38FaLx6doaz0tAuGmjGnUo72mAAHpU5gGZw7gkl6EkApaBJE58DcNAuYN4Bvc0J2Y-QAaObOt8YZwJp6IM309UwXpPmc9Suk00SdV-Gh-ykoKzaVQhpBODoaan+yAon5UOp5tOM4AAwDgAqdekEQZBN55ne0BgGAAGEQGkRh2iYYYYAWehhRgdfSAWY+uctIWV8WIWP+VVXv4LFVn-JoVsyAQFtvbc2YCbb4DtiA+2LdfYalsvZNEAcg7UyMHrHadt8SK19Pyeef14p9kireQ819GCkJojQBKb524xCIdPTAAAlJ6Cw0o4ggLQpKFCQDXxRPFMWrl-CGDli5Ookk+GsiLAxRQ-IVB2S4X2bMgNHSUwcuiOR6ASxllUZWRhCjWIqRoGqWuTo5RUwHtpBw+AADU3p5GwH5AjU8JD+Q0DiHQ+6Qk67zDPHbHA-J6LeKSgMfkuMsAgS6JEoMrBRRpGWFARJWkSE8MQvxCxGUMBpPig4TA0ijGwFMiJRSXDzFuVONCZa9p6g0EVMqOpLg7iJOkOYMY7TG61AGNCf0LErH416fQZaqpbw5M7p6Y0bdgrVhqZga0tpmnZI0u6KZTjikwCkPgDp+VNH+KgIE7EqcAB6AAdCA9iAA+Fz7EABJU5-GwtWBMdtEFFCQi7aitAYLjSKKcfEcgBjSCaIQeYf1WwpOrPrXam4BHbi2rg2ZvpBRwLiDE0UeiNyaCKNlSWXQ0J-IQr5N4LAgA) with the below code.
+Link to [playground](https://calmm-js.github.io/partial.lenses/playground.html#MYewdgzgLgBAYjAvDAMgOggUygCnQSwBNMwp8oBPAGhgDMBDAGywEoAoUSWAFSVQ2x40REmUo0oAJwCumdp2gx6hQnxyMaklkgB8-AOaD0ywji01G88IuUAraYuQ5aYGvhoAPCNsR70AWxBCfFoKHHc6VxgvKy4lRkY1YE9vXX4mRhxk-kxGTH8IFNibRgB3egoIPnQsXAJiUnIKYth6MAokorTjdqyadFz8wujvDmtWgAcJklVkGqM0eimZlqUICBBgaoEoMbj6dc2ABXooAAtt2r3FTmBTtS8aSp8-NFAEzGBcAG0BvIL+mhBgUALo0b6PGCVEGrTizGDAKq+AwLOE4NAYxEsWHgKD0fCQB5dZHoECSHC-IH-YYECA4DwsMEjHHSUgAIQ6TloxNeoFZUAgAEE6dyctSitdYMFDls5mhJPkQAA3TCSmDSjbAE7nbYKwIqtXBJUiNQaGBabpoQx1NBGkRmFgWVaESQgCZqKIxS165WYIQTBW0fAeHBgR3Mw2uiYoA6wJye1Ik+WKlVCCDSWhBkNhiUKWBBxhQTCSB74ABGPP4PtTlOBNLQrLy63p5cZufGdAJ8JbFeZlqweS+FL+Q0BpTOJB7bYjec7YEIAEl55gPKXe16kwPPlBhTh6W4XtFy-uYPhtAB+U8wABcMFZxCDYEwhEBdfbcVojFORbA23eg5tT9vxIVZaDJABRehgAuJwPHwAAmaRK3QMDJEg6CW0Q19xRnDsJ2UbZrRwAAGVYREaShCIWcixGaNUQnA5hME6GAoBoORLSIghaEYrA+lY9jsXo5cPAAeVoIk+2RR9FxEoQuOEOkGXDGJhPIXUUz9dAv2gMjIGLOMYHCTxkJ2NNGHwYA-XcM9wQ8JlVNnAksEkHcEjUCJKlM2pzMs6yDyeYZHI7Aki0kCBpnC5inCCxNeRAD4h1rHCTzPNJ8BgS9viCkEbxgCEmRHUF30UWwQAJNRhnWQ90DKgkcHrN8YGqtUdMM9AFLa1Y8kJOUeogVqSAgJdiFXZAMuRfBBsgbUYJgd1kQmaaICOKM+AWvQltnfwlm2QJglCIRoJAEA+LG14sCGQVJEkCoUHwABrP0GUysUhjy9AlSYWRvFWfxMDaPaAbAIQ6z+4tDFNTQasWdZ8H0EH6lEJpNCdNV-GkQt8AmRhOSMs0LSTBSMaxnGwnMGBLDVJ99FOaKURtGm6dWMBwHp-iN1eVmn34orYpZkB2qtVEQH8HH8lEFmdTla01RACSZewJcVSikjVlF9SnAe4YQBh6stLQAM3TpDE0G18NdbllW9qCEIKDVCZTjmjrsAdp3wIARzUCYTJgXXOMEb4ff4fAlOnS3Z0d85RJLJwX3mzwYaIoPAS+xhZBjnBCGnBk3fOABlU5Q6DTAkSM7Jg5eonA+D4AHNWCZLIe72daThYjYmE2MU7i2G+x9nTdoOKGaO0WJlOv1B9+mAAHoZ5gI5+7vMB6EkDpaFZL58GsNAHfT4Bm6cSvh4CW3Dr5wEiImFTRkjhVpnnSTOf4HyagsqySJoUi7Ic2+OyNwg0gvjbAAUAm0YMHZrWQFHC4c8YAAAMO4ACp4FIEQMgRBTsUFoBgDAAAwiATGqgmAbBgGcegKoEGkDONgyBbpPbrXdh7OhEwY6MOjpIFhhcyAQBLmXGB3Di74FLiwsuOBO40H9kmf825hyGyjF3Q23hU7fVLkyCOHYFSAKspVOCVVTJgUYIQTIEA9E0EajhYKcQtFAMwAAJXhmcQy9IICh3MQYhKLo9xBQPGkLwocTzDFss1bCo5cLWMwLYbca5TL6zkU1dA45JxwTLDnP+ET9TswiAmPWmlfIfwiPgAA1DmcJih75fh0U4BUNBSjmJhq-NAO0oDQVLmYOQtT6lqgVCrLAVEbQ9OLKwNUtRLiu1nBAd+7NXHsQiM-F2NpJl+QahETAwSrGKAihZHcziclpG+HiJ6oYig0BdG6Y5zIQQjOkGWKQUFnEEzbosm5dyhwUyphM6Q-hLhfNBtSVYeJ8CJDlHE0iapDnsz2dXG0AZMBZlDDfAF9AnoxkcEZKFrwFLpkzMGBFJVYBSHwN8kFeSAinFaXSGeAA9AAOhAIpAAfOlRSAAkM99BCVnI2UuYjsgcWhUIBiTF+LfCZHIVY0gJiEDpmM3Ys404-T-AlACQgFWl1WMaTApR+lqiSb+Jw2QoBPMFTxYVhrwQwhYEAA) with the below code.
 
 ```js
 const F = L.set(L.identity, false)
 const T = L.set(L.identity, true)
+const add = (l, r) => L.get(L.add(r), l)
 const adjust = (fn, i, xs) => L.modify(i, fn, xs)
 const all = (c, xs) => L.all(c, L.elems, xs)
 const always = L.set(L.identity)
@@ -24,6 +25,7 @@ const contains = (x, xs) => L.or([L.elems, L.is(x)], xs)
 const countBy = (f, xs) => L.countsAs(f, L.elems, xs)
 const dissoc = L.remove
 const dissocPath = L.remove
+const divide = (l, r) => L.get(L.divide(r), l)
 const drop = (n, xs) => L.remove(L.prefix(n), xs)
 const dropLast = (n, xs) => L.remove(L.suffix(n), xs)
 const filter = (xib, xs) => L.remove([L.elems, L.unless(xib)], xs)
@@ -48,6 +50,8 @@ const lensProp = p => p
 const map = L.modify(L.choose(x => L.seemsArrayLike(x) ? L.elems : L.values))
 const mean = L.mean(L.elems)
 const merge = (l, r) => L.assign(L.identity, r, l)
+const multiply = (l, r) => L.get(L.multiply(r), l)
+const negate = L.get(L.negate)
 const none = (c, xs) => L.none(c, L.elems, xs)
 const not = L.get(L.complement)
 const nth = L.get
@@ -77,6 +81,7 @@ const reverse = L.get(L.reverse)
 const set = L.set
 const slice = (si, ei, xs) => L.get(L.slice(si, ei), xs)
 const splitAt = (n, xs) => [take(n, xs), drop(n, xs)]
+const subtract = (l, r) => L.get(L.subtract(r), l)
 const sum = L.sum(L.elems)
 const tail = L.remove(0)
 const take = (n, xs) => L.get(L.prefix(n), xs)
