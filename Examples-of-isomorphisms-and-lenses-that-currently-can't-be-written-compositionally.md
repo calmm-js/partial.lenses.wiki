@@ -20,3 +20,15 @@ var itemsByGroups = {
 // how to write a lens which gives me a flat array of items based on selected items
 var selectedItems = L.get(...)
 ```
+
+**Potential solution** is to use the new `L.partsOf` lens constructor that allows one to turn a traversal into a lens:
+
+```js
+const selectedItems = L.partsOf([
+  L.values,
+  L.skipIx(L.elems),
+  L.when(({id}, group) => R.contains({group, id}, selected)) // <- O(n^2)
+])
+```
+
+Try it in this [playground](https://calmm-js.github.io/partial.lenses/playground.html#MYewdgzgLgBBCmAbewrwCYwLwwNoG8YBzAJxAFcAHALhgHJSLKBGOgGhgEt1bmYBfDoUZVaDMlQBM7LjxgBmAQF0AUCtCRYnNAFsIAIQCeAcQmUI2GPhUiWtXCsLdeHMAEMd8MQDMQIOgJsjrK0kq4eXvQARm4kAfwqSkG2kvbBzgrhnmIxJNICiSoJ6uDQcEgoaOgAkroWOAAyAHSUsVAQAPLeABQOzQBubojk8BBBzRAA1pyU1QAe3c0VegCU400A7gAW8GDd3fjcgsRmK9gAfDAASk0aUG6ckAe2HEccCMioGCtnAPS-MAAPABaGAdbpgAB6khWiVhKkQICI3RgzSI8Cg3Q+lQwtXgeledSMpiYEDO8ImGN62K+NTqHGYHDovn8SWisRk2nxBhMZjJQA).
