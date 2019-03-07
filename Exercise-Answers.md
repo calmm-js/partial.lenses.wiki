@@ -47,3 +47,11 @@ const nonObjects = L.lazy(rec => L.ifElse(
     L.identity)
 )
 ```
+
+## Isomorphisms
+### Inverse Puzzle
+```javascript
+const a = L.conjugate(L.json(),L.pick({bar: ["foo", L.array(L.complement)]}));
+const b = L.conjugate(L.json(), L.pick({foo: ["bar", L.array(L.complement)]}));
+const iso = L.iso(L.get(a), L.get(b));
+```
