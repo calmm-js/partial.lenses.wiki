@@ -55,3 +55,12 @@ const a = L.conjugate(L.json(),L.pick({bar: ["foo", L.array(L.complement)]}));
 const b = L.conjugate(L.json(), L.pick({foo: ["bar", L.array(L.complement)]}));
 const iso = L.iso(L.get(a), L.get(b));
 ```
+
+## Transforms
+### Increment and Decrement
+```javascript
+const trn = L.branch({ 
+    xs: [L.values, L.modifyOp(d => d+1)], 
+    ys: [L.elems, L.modifyOp(d => d-1)]
+})
+```
