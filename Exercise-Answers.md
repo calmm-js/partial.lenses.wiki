@@ -66,7 +66,11 @@ const iso = L.conjugate(L.json(), L.pick({bar: ["foo", L.array(L.complement)]}))
 At the time the exercise was written `L.conjugate` didn't exist, so one would have written:
 
 ```javascript
-const iso = [L.json(), L.pick({bar: ["foo", L.array(L.complement)]}), L.inverse(L.json())]
+const iso = [
+    L.json(),
+    L.pick({bar: ["foo", L.array(L.complement)]}),
+    L.inverse(L.json())
+]
 ```
 
 ## Transforms
