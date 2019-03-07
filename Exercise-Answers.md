@@ -1,5 +1,5 @@
 Below are some sample answers to the exercises at https://calmm-js.github.io/partial.lenses/exercises.html
-
+## Lenses
 ### Getter and Setter
 ```javascript
 const lens = "part";
@@ -31,4 +31,10 @@ const customEnd = L.lens(
    })
 );
 const end = [L.props("start", "num", "end"), L.choices("end", customEnd)];
+```
+
+## Traversals
+### Xces
+```javascript
+const xs = [L.elems, L.removable("x"), "x"];
 ```
