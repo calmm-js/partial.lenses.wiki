@@ -38,3 +38,8 @@ const end = [L.props("start", "num", "end"), L.choices("end", customEnd)];
 ```javascript
 const xs = [L.elems, L.removable("x"), "x"];
 ```
+
+### Nested Properties
+```javascript
+const nonObjects = L.lazy(rec => L.ifElse(d => typeof d === "object", [L.values, rec], L.identity))
+```
