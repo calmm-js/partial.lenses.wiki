@@ -20,3 +20,15 @@ const valOf = key => [
   "val"
 ];
 ```
+
+### Dimorphic Ranges
+```javascript
+const customEnd = L.lens(
+   whole => whole.start + whole.num,
+   (end, whole) => ({
+     start: whole.start,
+     num: end - whole.start
+   })
+);
+const end = [L.props("start", "num", "end"), L.choices("end", customEnd)];
+```
