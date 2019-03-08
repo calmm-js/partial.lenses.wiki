@@ -1,4 +1,4 @@
-Below are some sample answers to the exercises at https://calmm-js.github.io/partial.lenses/exercises.html
+Below are some sample answers to the [exercises](https://calmm-js.github.io/partial.lenses/exercises.html).
 ## Lenses
 ### Getter and Setter
 ```js
@@ -36,7 +36,7 @@ const customEnd = L.lens(
 const end = L.choices("end", [L.props("start", "num"), customEnd])
 ```
 
-Nowadays it is also possible to use `L.add` and avoid the custom `L.lens`:
+Nowadays it is also possible to use [`L.add`](https://github.com/calmm-js/partial.lenses/#l-add) and avoid the custom [`L.lens`](https://github.com/calmm-js/partial.lenses/#l-lens):
 
 ```js
 const end = L.choices("end", L.choose(({start}) => ["num", L.add(start)]))
@@ -63,7 +63,7 @@ const nonObjects = L.lazy(rec => L.ifElse(
 const iso = L.conjugate(L.json(), L.pick({bar: ["foo", L.array(L.complement)]}))
 ```
 
-At the time the exercise was written `L.conjugate` didn't exist, so one would have written:
+At the time the exercise was written [`L.conjugate`](https://github.com/calmm-js/partial.lenses/#l-conjugate) didn't exist, so one would have written:
 
 ```javascript
 const iso = [
